@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Propuesta Modular - Sistema Digital de Gestión de Consultas, Reservas y Ventas</title>
+</head>
+<body>
+
+  <h1>Propuesta Modular</h1>
+  <h2>Sistema Digital de Gestión de Consultas, Reservas y Ventas</h2>
+
+  <p><strong>Preparado para:</strong> Auto Escuela Avenida</p>
+  <p><strong>Preparado por:</strong> Consilium</p>
+
+  <hr>
+
+  <h3>3. Soluciones Modulares</h3>
+  <p>Seleccione los bullets de interés. El precio y tiempo se aplican <strong>una sola vez por solución completa</strong>, aunque se seleccionen varios bullets.</p>
+
+  <!-- Solution 1 -->
+  <h4>3.1 Sitio Web Informativo (USD 500 | 2 semanas)</h4>
+  <ul data-price="500" data-time="2" class="solution">
+    <li><input type="checkbox" class="bullet"> Secciones principales (Inicio, Cursos, Licencias, Contacto)</li>
+    <li><input type="checkbox" class="bullet"> Integración de FAQs</li>
+    <li><input type="checkbox" class="bullet"> Visualización de precios y condiciones</li>
+    <li><input type="checkbox" class="bullet"> Optimización de contenido existente (imágenes, textos)</li>
+  </ul>
+
+  <!-- Solution 2 -->
+  <h4>3.2 Sistema de Reservas Online (USD 600 | 3 semanas)</h4>
+  <ul data-price="600" data-time="3" class="solution">
+    <li><input type="checkbox" class="bullet"> Reserva de clases con calendario</li>
+    <li><input type="checkbox" class="bullet"> Reglas de reservas según cliente</li>
+    <li><input type="checkbox" class="bullet"> Confirmaciones automáticas por email/WhatsApp</li>
+  </ul>
+
+  <!-- Solution 3 -->
+  <h4>3.3 Integración de Pagos (USD 400 | 1 semana)</h4>
+  <ul data-price="400" data-time="1" class="solution">
+    <li><input type="checkbox" class="bullet"> Pagos online (Mercado Pago checkout estándar)</li>
+    <li><input type="checkbox" class="bullet"> Configuración de seña no reembolsable (opcional)</li>
+  </ul>
+
+  <!-- Solution 4 -->
+  <h4>3.4 Cancelaciones y Modificaciones (USD 150 | 0.43 semanas)</h4>
+  <ul data-price="150" data-time="0.43" class="solution">
+    <li><input type="checkbox" class="bullet"> Modificación o cancelación de clases por alumnos</li>
+    <li><input type="checkbox" class="bullet"> Condiciones y tiempos límite definidos por el cliente (ej. hasta 48h antes)</li>
+  </ul>
+
+  <!-- Solution 5 -->
+  <h4>3.5 Automatización de Consultas (USD 400 | 2 semanas)</h4>
+  <ul data-price="400" data-time="2" class="solution">
+    <li><input type="checkbox" class="bullet"> Respuestas automáticas en WhatsApp e Instagram</li>
+    <li><input type="checkbox" class="bullet"> Filtrado y direccionamiento de consultas hacia reserva o contacto</li>
+  </ul>
+
+  <!-- Solution 6 -->
+  <h4>3.6 Panel del Alumno (Opcional) (USD 500 | 2 semanas)</h4>
+  <ul data-price="500" data-time="2" class="solution">
+    <li><input type="checkbox" class="bullet"> Visualizar clases agendadas y realizadas</li>
+    <li><input type="checkbox" class="bullet"> Consultar cursos en progreso</li>
+    <li><input type="checkbox" class="bullet"> Revisar pagos realizados y licencias obtenidas</li>
+  </ul>
+
+  <!-- Solution 7 -->
+  <h4>3.7 Sistema Interno de Gestión (Recomendado) (USD 600 | 3 semanas)</h4>
+  <ul data-price="600" data-time="3" class="solution">
+    <li><input type="checkbox" class="bullet"> Gestión de alumnos, clases y pagos</li>
+    <li><input type="checkbox" class="bullet"> Control de disponibilidad y capacidad</li>
+    <li><input type="checkbox" class="bullet"> Estadísticas básicas de uso y ocupación</li>
+    <li><input type="checkbox" class="bullet"> Organización operativa diaria</li>
+  </ul>
+
+  <!-- Solution 8 -->
+  <h4>3.8 Optimización y Seguimiento (Incluido, obligatorio)</h4>
+  <ul class="solution">
+    <li>Monitoreo del sistema y métricas de desempeño</li>
+    <li>Revisiones periódicas con el cliente para ajustes y mejoras</li>
+  </ul>
+
+  <hr>
+
+  <h3>4. Alcance General</h3>
+  <ul>
+    <li>Cada módulo seleccionado incluye hasta 4 modificaciones.</li>
+    <li>El cliente define reglas y límites de reserva; el sistema se ajustará a estas políticas.</li>
+  </ul>
+
+  <hr>
+
+  <h3>5. Bullets Seleccionados por Solución</h3>
+  <div id="selectedBullets">
+    <p>No se ha seleccionado ningún bullet aún.</p>
+  </div>
+
+  <hr>
+
+  <h3>6. Resumen</h3>
+  <p>Total estimado de inversión: <span id="totalPrice">USD 0</span></p>
+  <p>Total estimado de tiempo: <span id="totalTime">0 semanas</span></p>
+
+  <script>
+    const solutions = document.querySelectorAll('.solution');
+    const totalPriceEl = document.getElementById('totalPrice');
+    const totalTimeEl = document.getElementById('totalTime');
+    const selectedBulletsEl = document.getElementById('selectedBullets');
+
+    function updateTotalsAndSelections() {
+      let totalPrice = 0;
+      let totalTime = 0;
+      let selectionsHTML = '';
+
+      solutions.forEach((sol, index) => {
+        const bullets = sol.querySelectorAll('.bullet');
+        const checkedBullets = Array.from(bullets).filter(b => b.checked);
+        const anyChecked = checkedBullets.length > 0;
+
+        // Price and time calculation per solution
+        if(anyChecked) {
+          const price = parseFloat(sol.dataset.price || 0);
+          const time = parseFloat(sol.dataset.time || 0);
+          totalPrice += price;
+          totalTime += time;
+        }
+
+        // Selected bullets per solution
+        if(anyChecked) {
+          selectionsHTML += `<strong>Solución ${index + 1}:</strong><ul>`;
+          checkedBullets.forEach(b => {
+            selectionsHTML += `<li>${b.parentElement.textContent.trim()}</li>`;
+          });
+          selectionsHTML += `</ul>`;
+        }
+      });
+
+      totalPriceEl.textContent = `USD ${totalPrice}`;
+      totalTimeEl.textContent = `${totalTime} semanas`;
+      selectedBulletsEl.innerHTML = selectionsHTML || '<p>No se ha seleccionado ningún bullet aún.</p>';
+    }
+
+    document.querySelectorAll('.bullet').forEach(cb => cb.addEventListener('change', updateTotalsAndSelections));
+  </script>
+
+  <hr>
+
+  <h3>7. Plan de Gestión y Optimización Continua</h3>
+
+  <p>Para garantizar el correcto funcionamiento, evolución y escalabilidad del sistema implementado, se establece un plan mensual de gestión, soporte y operación integral.</p>
+
+  <p>Este plan permite al cliente operar con un único proveedor y un único pago mensual, sin necesidad de gestionar múltiples herramientas, servicios o integraciones.</p>
+
+  <h4>7.1 Alcance del Plan</h4>
+  <ul>
+    <li>Mantenimiento técnico de todas las soluciones implementadas</li>
+    <li>Monitoreo continuo del sistema y resolución de incidencias</li>
+    <li>Soporte general para el correcto funcionamiento del sistema</li>
+    <li>Ajustes operativos y mejoras menores según necesidades del negocio</li>
+    <li>Optimización continua basada en el uso real del sistema</li>
+  </ul>
+
+  <h4>7.2 Infraestructura y Costos Incluidos</h4>
+  <p>El plan mensual incluye todos los costos necesarios para el funcionamiento de las soluciones implementadas, permitiendo operar con un único pago mensual.</p>
+
+  <ul>
+    <li>Hosting y almacenamiento</li>
+    <li>Herramientas de automatización</li>
+    <li>Servicios de mensajería (cuando aplique)</li>
+    <li>Integraciones necesarias para el funcionamiento del sistema</li>
+  </ul>
+
+  <p>Esto elimina la necesidad de gestionar múltiples proveedores o pagos por separado.</p>
+
+  <h4>7.3 Modificaciones Incluidas</h4>
+  <ul>
+    <li>Hasta 4 modificaciones o ajustes por mes</li>
+    <li>Incluyen cambios menores como:
+      <ul>
+        <li>Actualización de textos o información</li>
+        <li>Ajustes en reglas de reservas</li>
+        <li>Mejoras en automatizaciones existentes</li>
+        <li>Modificaciones en formularios o flujos ya implementados</li>
+      </ul>
+    </li>
+    <li>No se acumulan para meses siguientes</li>
+  </ul>
+
+  <p><strong>Definición de modificación:</strong> Se consideran modificaciones cambios menores sobre funcionalidades existentes. No incluye desarrollo de nuevas funcionalidades.</p>
+
+  <h4>7.4 Exclusiones</h4>
+  <ul>
+    <li>Nuevas funcionalidades o módulos</li>
+    <li>Nuevas integraciones no contempladas</li>
+    <li>Cambios estructurales en el sistema</li>
+  </ul>
+
+  <p>Estos requerimientos serán evaluados y presupuestados como nuevos proyectos.</p>
+
+  <h4>7.5 Uso Considerado</h4>
+  <p>El plan contempla un nivel de uso estándar acorde al volumen actual de operaciones del cliente.</p>
+
+  <p>En caso de incrementos significativos en el volumen de uso (por ejemplo, cantidad de mensajes, reservas, automatizaciones o tráfico), el plan podrá ajustarse para reflejar el nuevo nivel de operación requerido.</p>
+
+  <p>Cualquier ajuste será previamente informado y acordado con el cliente.</p>
+
+  <h4>7.6 Condiciones</h4>
+  <ul>
+    <li>Duración mínima del plan: 3 meses</li>
+    <li>Las modificaciones mensuales no son acumulables</li>
+    <li>El plan asegura la continuidad operativa y evolución del sistema</li>
+  </ul>
+
+  <h4>7.7 Inversión</h4>
+  <p>El costo mensual se define en función del alcance de las soluciones implementadas y el nivel de soporte requerido.</p>
+
+  <p><strong>Estimación inicial:</strong> a definir según las soluciones seleccionadas.</p>
+
+  <p>Este plan permite mantener el sistema actualizado, estable y preparado para escalar, reduciendo fricción operativa y evitando pérdida de demanda.</p>
+</body>
+</html>
